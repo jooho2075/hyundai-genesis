@@ -2,34 +2,25 @@
 'use client';
 
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import DRIVE_DATA from '@/public/data/drivetrain.json';
 
-const DRIVE_OPTIONS = [
-  {
-    id: '2.5',
-    name: '2WD - 가솔린 2.5 터보',
-    code: 'B',
-    price: 0,
-    // image: '/assets/g80-25my-bto-drivetrain-g2.5-2wd-pc-1024x576.avif',
-  },
-  {
-    id: '3.5',
-    name: 'AWD - 가솔린 2.5 터보',
-    code: 'C',
-    price: 2800000,
-    // image: '/assets/g80-25my-bto-drivetrain-g2.5-awd-pc-1024x576.avif',
-  },
-];
+const DRIVE_OPTIONS_2_5 = DRIVE_DATA.drivetrain.gasoline2_5;
+const DRIVE_OPTIONS_3_5 = DRIVE_DATA.drivetrain.gasoline3_5;
 
 
 export default function DrivePage() {
     const router = useRouter();
     const searchParams = useSearchParams();
-    const drive = searchParams.get('drive');
-    
-    const [selected, setSelected] = useState(
-        DRIVE_OPTIONS.find((e) => e.drive === drive) ?? DRIVE_OPTIONS[0]
-    );
+    const engine = searchParams.get('engine');
+    const drive = searchParams.get('drivetrain');
+
+    const OPTIONS =
+        engine === 'C'
+        ? DRIVE_OPTIONS_3_5
+        : DRIVE_OPTIONS_2_5;
+
+  const [selected, setSelected] = useState(OPTIONS.find((e) => e.code === drive));
   
     const handleSelect = (drive) => {
         setSelected(drive);
@@ -47,7 +38,7 @@ export default function DrivePage() {
       {/* LEFT 영역 */}
       <section className="flex-1 relative flex flex-col items-center justify-center">
         <img
-          src={selected.image}
+          src={selected.imageUrl}
           alt={selected.name}
           className="max-w-[720px] w-full object-contain"
         />
@@ -60,12 +51,12 @@ export default function DrivePage() {
         </h2>
 
         <ul className="space-y-0">
-          {DRIVE_OPTIONS.map((drive) => {
-            const isActive = drive.id === selected.id;
+          {OPTIONS.map((drive) => {
+            const isActive = drive.name === selected.name;
 
             return (
               <li
-                key={drive.id}
+                key={drive.name}
                 onClick={() => handleSelect(drive)}
                 className={`cursor-pointer border-b pt-8 pb-8 transition
                   ${isActive
@@ -82,8 +73,8 @@ export default function DrivePage() {
                   </div>
 
                   <img
-                    src={drive.image}
-                    alt="엔진사진"
+                    src={drive.imageUrl}
+                    alt="구동축사진"
                     className="h-12 object-contain opacity-70"
                   />
                 </div>
@@ -92,15 +83,6 @@ export default function DrivePage() {
           })}
         </ul>
       </aside>
-    </div>
-  );
-}
-
-function Spec({ label, value }) {
-  return (
-    <div className="text-center">
-      <p className="text-sm text-white/50">{label}</p>
-      <p className="mt-2 text-3xl font-light">{value}</p>
     </div>
   );
 }

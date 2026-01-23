@@ -2,9 +2,9 @@
 'use client';
 
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import ENGINE_DATA from "@/public/data/engine.json";
-import Image from 'next/image';
+
 
 const ENGINE_OPTIONS = ENGINE_DATA.engine;
 
