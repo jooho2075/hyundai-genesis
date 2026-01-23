@@ -19,15 +19,11 @@ export default function PackagePage() {
   const [selected, setSelected] = useState(
     PACKAGE_OPTIONS.find((p) => p.type === currentPkgType) ?? PACKAGE_OPTIONS[0]
   );
-  useEffect(() => {
-    const updatedOption = PACKAGE_OPTIONS.find((p) => p.type === currentPkgType) ?? PACKAGE_OPTIONS[0];
-    setSelected(updatedOption);
-  }, [engineKey, currentPkgType, PACKAGE_OPTIONS]);
 
   const handleSelect = (pkg) => {
     setSelected(pkg);
     const params = new URLSearchParams(searchParams.toString());
-    params.set('package', pkg.type);
+    params.set('sport', pkg.type);
 
     router.replace(`?${params.toString()}`, { scroll: false });
   };
