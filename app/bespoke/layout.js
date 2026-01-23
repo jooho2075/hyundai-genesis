@@ -2,7 +2,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "../globals.css";
 import { Suspense } from "react";
 import ButtonBespoke from "@/components/buttonBespoke";
-import TopNav from "../components/topnav";
+import TopNav from "@/components/topnav";
 
 export const metadata = {
   title: "Create Next App",
@@ -16,7 +16,7 @@ export default function RootLayout({ children }) {
 
         {children}
         <Suspense>
-        <ButtonBespoke />
+          <ButtonBespoke />
         </Suspense>
     </>
   );
