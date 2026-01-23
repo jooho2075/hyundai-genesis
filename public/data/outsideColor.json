@@ -1,0 +1,60 @@
+{
+    "color": [
+        {
+            "type": "글로시 (유광)",
+            "colorImage": "/assets/GRY.avif",
+            "colorName": "바트나 그레이 [GRY]",
+            "carImage": "/assets/car-GRY.avif",
+            "price": 0
+        },
+        {
+            "type": "글로시 (유광)",
+            "colorImage": "/assets/UYH.avif",
+            "colorName": "우유니 화이트 [UYH]",
+            "carImage": "/assets/car-UYH.avif",
+            "price": 0
+        },
+        {
+            "type": "글로시 (유광)",
+            "colorImage": "/assets/SSS.avif",
+            "colorName": "세빌 실버 [SSS]",
+            "carImage": "/assets/car-SSS.avif",
+            "price": 0
+        },
+        {
+            "type": "글로시 (유광)",
+            "colorImage": "/assets/NCM.avif",
+            "colorName": "마칼루 그레이 [NCM]",
+            "carImage": "/assets/car-NCM.avif",
+            "price": 0
+        },
+        {
+            "type": "글로시 (유광)",
+            "colorImage": "/assets/PH3.avif",
+            "colorName": "비크 블랙 [PH3]",
+            "carImage": "/assets/car-PH3.avif",
+            "price": 0
+        },
+        {
+            "type": "글로시 (유광)",
+            "colorImage": "/assets/URA.avif",
+            "colorName": "태즈먼 블루 [URA]",
+            "carImage": "/assets/car-URA.avif",
+            "price": 0
+        },
+        {
+            "type": "글로시 (유광)",
+            "colorImage": "/assets/ASA.avif",
+            "colorName": "세레스 블루 [ASA]",
+            "carImage": "/assets/car-ASA.avif",
+            "price": 0
+        },
+        {
+            "type": "매트 (무광)",
+            "colorImage": "/assets/MPE-mat.avif",
+            "colorName": "마칼루 그레이 [MPE]",
+            "carImage": "/assets/car-MPE-mat.avif",
+            "price": 700000
+        }
+    ]
+}
