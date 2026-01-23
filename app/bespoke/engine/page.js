@@ -3,43 +3,17 @@
 
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import ENGINE_DATA from "@/public/data/engine.json";
+import Image from 'next/image';
 
-const ENGINE_OPTIONS = [
-  {
-    id: '2.5',
-    name: '가솔린 2.5 터보',
-    code: 'B',
-    price: 0,
-    image: '/images/engine.avif',
-    spec: {
-      displacement: '2,497 cc',
-      power: '304 ps',
-      torque: '43.0 kgf·m',
-    },
-  },
-  {
-    id: '3.5',
-    name: '가솔린 3.5 터보',
-    code: 'C',
-    price: 6600000,
-    image: '/images/engine.avif',
-    spec: {
-      displacement: '3,470 cc',
-      power: '380 ps',
-      torque: '54.0 kgf·m',
-    },
-  },
-];
-
+const ENGINE_OPTIONS = ENGINE_DATA.engine;
 
 export default function EnginePage() {
     const router = useRouter();
     const searchParams = useSearchParams();
     const engine = searchParams.get('engine');
     
-    const [selected, setSelected] = useState(
-        ENGINE_OPTIONS.find((e) => e.engine === engine) ?? ENGINE_OPTIONS[0]
-    );
+    const [selected, setSelected] = useState(ENGINE_OPTIONS.find((e) => e.code === engine));
   
     const handleSelect = (engine) => {
         setSelected(engine);
@@ -52,26 +26,28 @@ export default function EnginePage() {
         });
     };
 
+    console.log("selected:" ,selected.imageUrl);
+
   return (
     <div className="mt-14 h-[calc(100vh-3.5rem)] flex bg-[#111]">
       {/* LEFT 영역 */}
       <section className="flex-1 relative flex flex-col items-center justify-center">
         <img
-          src={selected.image}
+          src={selected.imageUrl}
           alt={selected.name}
-          className="max-w-[720px] w-full object-contain"
+          className="max-w-180 w-full object-contain"
         />
 
         {/* 스펙 영역 */}
         <div className="mt-12 flex gap-16 text-white">
-          <Spec label="배기량 (cc)" value={selected.spec.displacement} />
-          <Spec label="최고 출력 (ps)" value={selected.spec.power} />
-          <Spec label="최대 토크 (kgf·m)" value={selected.spec.torque} />
+          <Spec label="배기량 (cc)" value={selected.cc} />
+          <Spec label="최고 출력 (ps)" value={selected.hp} />
+          <Spec label="최대 토크 (kgf·m)" value={selected.torque} />
         </div>
       </section>
 
       {/* RIGHT 영역 */}
-      <aside className="w-[500px] border-l border-white/10 p-10 text-white">
+      <aside className="w-125 border-l border-white/10 p-10 text-white">
         <h2 className="mt-5 pb-8 text-xl font-semibold text-orange-400 border-b border-white/10">
           1. 엔진 타입
         </h2>
@@ -99,7 +75,7 @@ export default function EnginePage() {
                   </div>
 
                   <img
-                    src={engine.image}
+                    src={engine.imageUrl}
                     alt="엔진사진"
                     className="h-12 object-contain opacity-70"
                   />
