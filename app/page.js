@@ -1,8 +1,5 @@
-<<<<<<< Updated upstream
-=======
 import Image from "next/image";
 import { Suspense } from "react";
->>>>>>> Stashed changes
 import Link from "next/link";
 
 export default function Home() {
@@ -28,10 +25,6 @@ export default function Home() {
           </Link>
         </div>
         {/* 하단 예상 견적 / 이전,다음 버튼 */}        
-<<<<<<< Updated upstream
-=======
-        {/* 하단 예상 견적 / 이전,다음 버튼 */}        
->>>>>>> Stashed changes
       </main>
     </div>
   );
