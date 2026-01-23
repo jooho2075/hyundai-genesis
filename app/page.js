@@ -1,4 +1,6 @@
 import Image from "next/image";
+import ButtonBespoke from '@/app/bespoke/buttonBespoke'
+import { Suspense } from "react";
 
 export default function Home() {
   return (
@@ -59,6 +61,11 @@ export default function Home() {
             Documentation
           </a>
         </div>
+        {/* 하단 예상 견적 / 이전,다음 버튼 */}
+        <Suspense>
+          <ButtonBespoke/>
+        </Suspense>
+        
       </main>
     </div>
   );
