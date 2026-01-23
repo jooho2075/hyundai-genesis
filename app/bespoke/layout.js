@@ -2,17 +2,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "../globals.css";
 import { Suspense } from "react";
 import ButtonBespoke from "@/components/buttonBespoke";
-
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import TopNav from "../components/topnav";
 
 export const metadata = {
   title: "Create Next App",
@@ -21,11 +11,13 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <div>
-      {children}
-      <Suspense>
-        <ButtonBespoke/>
-      </Suspense>
-    </div>
+    <>
+        <TopNav />
+
+        {children}
+        <Suspense>
+        <ButtonBespoke />
+        </Suspense>
+    </>
   );
 }

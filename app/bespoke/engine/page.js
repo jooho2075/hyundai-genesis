@@ -53,9 +53,9 @@ export default function EnginePage() {
     };
 
   return (
-    <div className="bg-black flex h-screen">
+    <div className="mt-14 h-[calc(100vh-3.5rem)] flex bg-[#111]">
       {/* LEFT 영역 */}
-      <section className="flex-1 relative flex flex-col items-center justify-center bg-black">
+      <section className="flex-1 relative flex flex-col items-center justify-center">
         <img
           src={selected.image}
           alt={selected.name}
@@ -86,7 +86,7 @@ export default function EnginePage() {
                 onClick={() => handleSelect(engine)}
                 className={`cursor-pointer border-b pt-8 pb-8 transition
                   ${isActive
-                    ? 'border-white bg-white/5'
+                    ? 'border-white bg-[#111]'
                     : 'border-white/10 hover:border-white/30'
                   }`}
               >
