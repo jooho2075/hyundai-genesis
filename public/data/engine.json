@@ -1,21 +1,23 @@
 {
     "engine": [
         {
-            "type": "gasoline2.5",
-            "typeName": "가솔린 2.5 터보",
-            "imageUrl": "/assets/gasoline2.5.avif",
-            "cc": "2,497",
-            "hp": "304",
-            "torque": "43.0",
+            "id": "gasoline2.5",
+            "name": "가솔린 2.5 터보",
+            "code": "B",
+            "imageUrl": "/assets/gasoline2.5turbo.avif",
+            "cc": "2,497 cc",
+            "hp": "304 ps",
+            "torque": "43.0 kgf·m",
             "price": 0
         },
         {
-            "type": "gasoline3.5",
-            "typeName": "가솔린 3.5 터보",
-            "imageUrl": "/assets/gasoline3.5.avif",
-            "cc": "3,470",
-            "hp": "380",
-            "torque": "54.0",
+            "id": "gasoline3.5",
+            "name": "가솔린 3.5 터보",
+            "code": "C",
+            "imageUrl": "/assets/gasoline3.5turbo.avif",
+            "cc": "3,470 cc",
+            "hp": "380 ps",
+            "torque": "54.0 kgf·m",
             "price": 6600000
         }
     ]

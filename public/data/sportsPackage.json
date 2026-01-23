@@ -4,7 +4,7 @@
       {
         "type": "standard",
         "typeName": "기본 모델",
-        "imageUrl": "/assets/standart-model.avif",
+        "imageUrl": "/assets/standard-model.avif",
         "description": "기본 모델 (가솔린 2.5 터보 옵션 차량의 대표 이미지가 적용되었습니다.)",
         "price": 0
       },
@@ -20,7 +20,7 @@
       {
         "type": "standard",
         "typeName": "기본 모델",
-        "imageUrl": "/assets/standart-model.avif",
+        "imageUrl": "/assets/standard-model.avif",
         "description": "기본 모델 (가솔린 3.5 터보 풀옵션 차량의 대표 이미지가 적용되었습니다.)",
         "price": 0
       },

@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 
 const STEPS = [
   { label: '엔진 타입', href: '/bespoke/engine' },
@@ -14,6 +14,7 @@ const STEPS = [
 
 export default function StepNav() {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
 
   return (
     <nav className="flex items-center gap-8 text-sm">
@@ -23,7 +24,10 @@ export default function StepNav() {
         return (
           <div key={step.href} className="flex items-center gap-8">
             <Link
-              href={step.href}
+              href={{
+                pathname: step.href,
+                query: Object.fromEntries(searchParams.entries()),
+              }}
               className={`
                 transition-colors whitespace-nowrap font-bold
                 ${isActive

@@ -1,6 +1,5 @@
 import StepNav from "./topnavitems";
 
-
 export default function TopNav() {
   return (
     <header className="fixed top-0 left-0 w-full h-14 z-50 bg-[#111] backdrop-blur border-b border-white/10">

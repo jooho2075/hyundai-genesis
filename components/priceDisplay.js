@@ -6,10 +6,22 @@ import { useEffect, useState } from 'react';
 export default function PriceDisplay() {
   const searchParams = useSearchParams();
   const engine = searchParams.get('engine');
+  const drivetrain = searchParams.get('drivetrain');
+  const sport = searchParams.get('sport');
 
   const BASE_PRICE = 60700000;
   const ENGINE_PRICE = engine === 'C' ? 6600000 : 0;
-  const targetPrice = BASE_PRICE + ENGINE_PRICE;
+  const DRIVETRAIN_PRICE = drivetrain === 'C' ? 2800000 : 0;
+  const SPORT_PRICE =
+    sport === 'sports'
+      ? engine === 'B'
+        ? 4000000
+        : engine === 'C'
+          ? 5600000
+          : 0
+      : 0;
+
+  const targetPrice = BASE_PRICE + ENGINE_PRICE + DRIVETRAIN_PRICE + SPORT_PRICE;
 
   const [displayPrice, setDisplayPrice] = useState(targetPrice);
 
