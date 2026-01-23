@@ -1,0 +1,32 @@
+{
+    "drivetrain": {
+        "gasoline2.5": [
+            {
+                "type": "2WD - 가솔린 2.5 터보",
+                "imageUrl": "/assets/2WD-gasoline-2.5-turbo.avif",
+                "description": "후륜에 동력을 집중시켜 기본 추진력을 얻는 후륜 구동 시스템으로 최적의 주행 성능을 냅니다.",
+                "price": 0
+            },
+            {
+                "type": "AWD - 가솔린 2.5 터보",
+                "imageUrl": "/assets/AWD-gasoline-2.5-turbo.avif",
+                "description": "도로 여건 및 주행 상황에 따라 전후 구동력을 가변적으로 제어하는 전후 구동력 배분 시스템 (AWD)으로 최적의 반응성을 발휘합니다.",
+                "price": 2800000
+            }
+        ],
+        "gasoline3.5": [
+            {
+                "type": "2WD - 가솔린 3.5 터보",
+                "imageUrl": "/assets/2WD-gasoline-3.5-turbo.avif",
+                "description": "후륜에 동력을 집중시켜 기본 추진력을 얻는 후륜 구동 시스템으로 최적의 주행 성능을 냅니다.",
+                "price": 0
+            },
+            {
+                "type": "AWD - 가솔린 3.5 터보",
+                "imageUrl": "/assets/AWD-gasoline-3.5-turbo.avif",
+                "description": "도로 여건 및 주행 상황에 따라 전후 구동력을 가변적으로 제어하는 전후 구동력 배분 시스템 (AWD)으로 최적의 반응성을 발휘합니다.",
+                "price": 2800000
+            }
+        ]
+    }
+}
